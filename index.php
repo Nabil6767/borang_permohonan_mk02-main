@@ -8,7 +8,7 @@ unset($_SESSION['error']);
 $success = $_SESSION['success'] ?? '';
 unset($_SESSION['success']);
 
-$jenis = $_GET['jenis'] ?? '';
+$jenis = $_GET['jenis'] ?? 'session';
 
 $nama = '';
 $telefon = '';
@@ -69,4 +69,27 @@ elseif ($jenis == "mysql") {
     }
 }
 
+// Hantar data kepada borang.view.php melalui JavaScript
+
+if (isset($_GET['action']) && $_GET['action'] == 'load') {
+
+    header('Content-Type: application/json');
+
+    echo json_encode([
+        'nama' => $nama,
+        'telefon' => $telefon,
+        'email' => $email,
+        'jawatan' => $jawatan,
+        'kelayakan' => $kelayakan,
+        'error' => $error,
+        'success' => $success
+    ]);
+
+    exit();
+}
+
+// Paparkan interface
+
 require 'borang.view.php';
+
+?>
