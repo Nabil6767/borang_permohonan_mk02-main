@@ -24,7 +24,9 @@
 
     <h2 class="mb-4">Borang Permohonan Kerja</h2>
 
-    <div id="success" class="alert alert-success d-none"></div>
+    <div class="alert alert-success {{SUCCESS_CLASS}}">
+    {{SUCCESS}}
+</div>
 
     <div id="databaseError" class="alert alert-danger d-none"></div>
 
@@ -38,7 +40,7 @@
                    id="nama"
                    class="form-control">
 
-            <small class="text-danger" id="errorNama"></small>
+            <small class="text-danger">{{ERROR_NAMA}}</small>
         </div>
 
         <div class="mb-3">
@@ -49,7 +51,7 @@
                    id="telefon"
                    class="form-control">
 
-            <small class="text-danger" id="errorTelefon"></small>
+           <small class="text-danger">{{ERROR_TELEFON}}</small>>
         </div>
 
         <div class="mb-3">
@@ -60,7 +62,7 @@
                    id="email"
                    class="form-control">
 
-            <small class="text-danger" id="errorEmail"></small>
+            <small class="text-danger" id="errorEmail">{{ERROR_EMAIL}}</small>
         </div>
 
         <div class="mb-3">
@@ -71,7 +73,7 @@
                    id="jawatan"
                    class="form-control">
 
-            <small class="text-danger" id="errorJawatan"></small>
+            <small class="text-danger" id="errorJawatan">{{ERROR_JAWATAN}}</small>
         </div>
 
         <div class="mb-3">
@@ -88,7 +90,8 @@
 
             </select>
 
-            <small class="text-danger" id="errorKelayakan"></small>
+            <small class="text-danger" id="errorKelayakan">{{ERROR_KELAYAKAN}}</small>
+        
         </div>
 
         <button type="submit"
@@ -106,57 +109,7 @@
 
 </div>
 
-<script>
 
-const params = new URLSearchParams(window.location.search);
-
-const jenis = params.get('jenis') || 'session';
-
-fetch('proses.php?action=load&jenis=' + encodeURIComponent(jenis))
-.then(response => response.json())
-.then(result => {
-
-    const data = result.data;
-    const error = result.error;
-
-    // Paparkan data dalam input
-
-    document.getElementById('nama').value = data.nama || '';
-    document.getElementById('telefon').value = data.telefon || '';
-    document.getElementById('email').value = data.email || '';
-    document.getElementById('jawatan').value = data.jawatan || '';
-    document.getElementById('kelayakan').value = data.kelayakan || '';
-
-    // Paparkan mesej error
-
-    document.getElementById('errorNama').textContent = error.nama || '';
-    document.getElementById('errorTelefon').textContent = error.telefon || '';
-    document.getElementById('errorEmail').textContent = error.email || '';
-    document.getElementById('errorJawatan').textContent = error.jawatan || '';
-    document.getElementById('errorKelayakan').textContent = error.kelayakan || '';
-
-    // Paparkan mesej database error
-
-    if (error.database) {
-        const databaseError = document.getElementById('databaseError');
-        databaseError.textContent = error.database;
-        databaseError.classList.remove('d-none');
-    }
-
-    // Paparkan mesej berjaya
-
-    if (result.success) {
-        const success = document.getElementById('success');
-        success.textContent = result.success;
-        success.classList.remove('d-none');
-    }
-
-})
-.catch(error => {
-    console.error('Error:', error);
-});
-
-</script>
 
 </body>
 </html>

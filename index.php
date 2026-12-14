@@ -70,26 +70,28 @@ elseif ($jenis == "mysql") {
 }
 
 // Hantar data kepada borang.view.php melalui JavaScript
-
-if (isset($_GET['action']) && $_GET['action'] == 'load') {
-
-    header('Content-Type: application/json');
-
-    echo json_encode([
-        'nama' => $nama,
-        'telefon' => $telefon,
-        'email' => $email,
-        'jawatan' => $jawatan,
-        'kelayakan' => $kelayakan,
-        'error' => $error,
-        'success' => $success
-    ]);
-
-    exit();
-}
-
 // Paparkan interface
-
+ob_start();
 require 'borang.view.php';
+$html = ob_get_clean();
 
+// Replace HTML placeholders with PHP values
+$data = [
+    '{{NAMA}}' => htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'),
+    '{{TELEFON}}' => htmlspecialchars($telefon, ENT_QUOTES, 'UTF-8'),
+    '{{EMAIL}}' => htmlspecialchars($email, ENT_QUOTES, 'UTF-8'),
+    '{{JAWATAN}}' => htmlspecialchars($jawatan, ENT_QUOTES, 'UTF-8'),
+    '{{SPM}}' => $kelayakan == 'SPM' ? 'selected' : '',
+    '{{DIPLOMA}}' => $kelayakan == 'Diploma' ? 'selected' : '',
+    '{{IJAZAH}}' => $kelayakan == 'Ijazah' ? 'selected' : '',
+    '{{SUCCESS_CLASS}}' => $success == '' ? 'd-none' : '',
+    '{{SUCCESS}}' => htmlspecialchars($success, ENT_QUOTES, 'UTF-8'),
+    '{{ERROR_NAMA}}' => htmlspecialchars($error['nama'] ?? '', ENT_QUOTES, 'UTF-8'),
+    '{{ERROR_TELEFON}}' => htmlspecialchars($error['telefon'] ?? '', ENT_QUOTES, 'UTF-8'),
+    '{{ERROR_EMAIL}}' => htmlspecialchars($error['email'] ?? '', ENT_QUOTES, 'UTF-8'),
+    '{{ERROR_JAWATAN}}' => htmlspecialchars($error['jawatan'] ?? '', ENT_QUOTES, 'UTF-8'),
+    '{{ERROR_KELAYAKAN}}' => htmlspecialchars($error['kelayakan'] ?? '', ENT_QUOTES, 'UTF-8')
+];
+
+echo str_replace(array_keys($data), array_values($data), $html);    
 ?>
