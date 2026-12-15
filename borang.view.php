@@ -1,115 +1,124 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Borang Permohonan Kerja</title>
 
-    <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 </head>
 
 <body>
 
 <div class="container mt-5">
 
-    <div class="text-end mb-3">
-        <a href="index.php?jenis=session">[Session]</a>
-        <a href="index.php?jenis=cookies">[Cookies]</a>
-        <a href="index.php?jenis=mysql">[MySQL]</a>
+    <!-- Butang Session, Cookies dan MySQL -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
+
+        <a href="index.php?jenis=session"
+           class="btn btn-primary">
+            SESSION
+        </a>
+
+        <a href="index.php?jenis=cookies"
+           class="btn btn-success">
+            COOKIES
+        </a>
+
+        <a href="index.php?jenis=mysql"
+           class="btn btn-warning">
+            MYSQL
+        </a>
+
     </div>
 
-    <h2 class="mb-4">Borang Permohonan Kerja</h2>
+    <!-- Borang -->
+    <div class="card shadow">
 
-    <div class="alert alert-success {{SUCCESS_CLASS}}">
-    {{SUCCESS}}
-</div>
-
-    <div id="databaseError" class="alert alert-danger d-none"></div>
-
-    <form action="proses.php" method="POST">
-
-        <div class="mb-3">
-            <label>Nama</label>
-
-            <input type="text"
-                   name="nama"
-                   id="nama"
-                   class="form-control">
-
-            <small class="text-danger">{{ERROR_NAMA}}</small>
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Borang Permohonan Kerja</h4>
         </div>
 
-        <div class="mb-3">
-            <label>No Telefon</label>
+        <div class="card-body">
 
-            <input type="text"
-                   name="telefon"
-                   id="telefon"
-                   class="form-control">
+            <form action="proses.php" method="POST">
 
-           <small class="text-danger">{{ERROR_TELEFON}}</small>>
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nama Penuh <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="nama"
+                           class="form-control"
+                           value="<?= htmlspecialchars($nama ?? '') ?>"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nombor Telefon <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="telefon"
+                           class="form-control"
+                           value="<?= htmlspecialchars($telefon ?? '') ?>"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Email <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           value="<?= htmlspecialchars($email ?? '') ?>"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Jawatan Dipohon <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="jawatan"
+                           class="form-control"
+                           value="<?= htmlspecialchars($jawatan ?? '') ?>"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Kelayakan Akademik <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="kelayakan"
+                           class="form-control"
+                           value="<?= htmlspecialchars($kelayakan ?? '') ?>"
+                           required>
+                </div>
+
+                <button type="submit"
+                        name="hantar"
+                        class="btn btn-primary">
+                    Hantar Permohonan
+                </button>
+
+            </form>
+
         </div>
-
-        <div class="mb-3">
-            <label>Email</label>
-
-            <input type="email"
-                   name="email"
-                   id="email"
-                   class="form-control">
-
-            <small class="text-danger" id="errorEmail">{{ERROR_EMAIL}}</small>
-        </div>
-
-        <div class="mb-3">
-            <label>Jawatan Yang Dimohon</label>
-
-            <input type="text"
-                   name="jawatan"
-                   id="jawatan"
-                   class="form-control">
-
-            <small class="text-danger" id="errorJawatan">{{ERROR_JAWATAN}}</small>
-        </div>
-
-        <div class="mb-3">
-            <label>Kelayakan Akademik</label>
-
-            <select name="kelayakan"
-                    id="kelayakan"
-                    class="form-select">
-
-                <option value="">Pilih</option>
-                <option value="SPM">SPM</option>
-                <option value="Diploma">Diploma</option>
-                <option value="Ijazah">Ijazah</option>
-
-            </select>
-
-            <small class="text-danger" id="errorKelayakan">{{ERROR_KELAYAKAN}}</small>
-        
-        </div>
-
-        <button type="submit"
-        class="btn btn-primary w-100">
-            Hantar Permohonan
-        </button>
-
-    </form>
-
-    <hr>
-
-    <p><b>Session:</b> Data hilang selepas tutup browser.</p>
-    <p><b>Cookies:</b> Data hilang selepas 5 minit.</p>
-    <p><b>MySQL:</b> Data kekal dalam database.</p>
+    </div>
 
 </div>
-
-
 
 </body>
 </html>
