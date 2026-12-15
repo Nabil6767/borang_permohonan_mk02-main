@@ -67,10 +67,9 @@
                     <input type="text"
                            name="telefon"
                            class="form-control"
-                           value="<?= htmlspecialchars($telefon ?? '') ?>"
-                           required>
+                           value="<?= htmlspecialchars($telefon ?? '') ?>">
                 </div>
-
+    
                 <div class="mb-3">
                     <label class="form-label">
                         Email <span class="text-danger">*</span>
@@ -80,7 +79,7 @@
                            name="email"
                            class="form-control"
                            value="<?= htmlspecialchars($email ?? '') ?>"
-                           required>
+                           >
                 </div>
 
                 <div class="mb-3">
@@ -92,7 +91,7 @@
                            name="jawatan"
                            class="form-control"
                            value="<?= htmlspecialchars($jawatan ?? '') ?>"
-                           required>
+                           >
                 </div>
 
                 <div class="mb-3">
@@ -104,7 +103,7 @@
                            name="kelayakan"
                            class="form-control"
                            value="<?= htmlspecialchars($kelayakan ?? '') ?>"
-                           required>
+                          >
                 </div>
 
                 <button type="submit"
